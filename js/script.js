@@ -58,18 +58,16 @@
     T = [];
   // تحديد نقطة التقريب على الشمس داخل صورة رجل الفضاء
   function origin() {
-    var bw = img.clientWidth || innerWidth,
-      bh = img.clientHeight || innerHeight,
+    var W = innerWidth,
+      H = innerHeight,
       w = img.naturalWidth || 1,
       h = img.naturalHeight || 1,
-      s = Math.max(bw / w, bh / h),
-      dw = w * s,
-      dh = h * s,
-      mob = innerWidth < 820,
-      px = mob ? 0.6 : 0,
+      s = Math.max(W / w, H / h),
+      mob = W < 820,
+      px = mob ? 0.85 : 0,
       sx = mob ? 0.8 : 0.7;
     img.style.transformOrigin =
-      (bw - dw) * px + sx * dw + "px " + ((bh - dh) / 2 + 0.48 * dh) + "px";
+      (W - w * s) * px + sx * w * s + "px " + ((H - h * s) / 2 + 0.48 * h * s) + "px";
   }
   img.addEventListener("load", origin);
   addEventListener("resize", origin);
