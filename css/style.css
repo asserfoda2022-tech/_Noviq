@@ -849,3 +849,9 @@ body:not(.live) header {
     gap: 1rem;
   }
 }
+/* صورة الانترو في الموبايل: نعرض الجزء اللي فيه الشمس واليد */
+@media (max-width: 820px) {
+  #aimg {
+    object-position: 85% center;
+  }
+}
