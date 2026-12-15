@@ -11,7 +11,7 @@
     <!-- خط Sora من جوجل -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap"
     />
     <!-- ملف التصميم (CSS) -->
     <link rel="stylesheet" href="css/style.css" />
@@ -20,7 +20,7 @@
     <!-- طبقة الغبار الدهبي المتحرك -->
     <canvas id="dust"></canvas>
 
-    <!-- شاشة الانترو: رجل الفضاء + لوجو NOVIQ + زرار Skip Intro -->
+    <!-- شاشة الانترو: رجل الفضاء + لوجو NOVIQ + شريط التحميل + زرار Skip Intro -->
     <div id="intro" role="dialog" aria-label="Intro">
       <canvas
         id="istars"
@@ -33,13 +33,19 @@
           transition: opacity 1.5s;
         "
       ></canvas>
-      <img id="aimg" src="https://img.idraaak.com/9f3b0161-a8cc-4e60-83d0-e553b2112c9a.png" alt="Astronaut holding a glowing sun" />
+      <img id="aimg" src="https://img.idraaak.com/adbaba68-239b-4ecb-bf62-4dddd5bcdc7a.webp" alt="Astronaut holding a glowing sun" />
+      <div id="ishade"></div>
       <div id="flash"></div>
       <div id="ilogo">
-        <b>NOV<i>IQ</i></b
-        ><span>Code the Future.</span>
+        <em class="ikick">Technology Startup</em>
+        <b>NOV<i>IQ</i></b>
+        <span>Code the Future.</span>
       </div>
-      <button class="btn ghost" id="skip">Skip Intro ▸</button>
+      <div id="ibar">
+        <small>LAUNCHING</small>
+        <div class="trk"><div class="fill"></div></div>
+        <button class="btn ghost" id="skip">Skip Intro ▸</button>
+      </div>
     </div>
 
     <!-- الشريط العلوي: اللوجو + القايمة + زرار Watch Video + زرار قايمة الموبايل -->
