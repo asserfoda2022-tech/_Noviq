@@ -62,8 +62,12 @@
       H = innerHeight,
       w = img.naturalWidth || 1,
       h = img.naturalHeight || 1,
-      s = Math.max(W / w, H / h);
-    img.style.transformOrigin = 0.7 * w * s + "px " + ((H - h * s) / 2 + 0.48 * h * s) + "px";
+      s = Math.max(W / w, H / h),
+      mob = W < 820,
+      px = mob ? 0.85 : 0,
+      sx = mob ? 0.8 : 0.7;
+    img.style.transformOrigin =
+      (W - w * s) * px + sx * w * s + "px " + ((H - h * s) / 2 + 0.48 * h * s) + "px";
   }
   img.addEventListener("load", origin);
   addEventListener("resize", origin);
