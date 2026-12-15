@@ -188,9 +188,9 @@ button:focus-visible {
 /* لوجو NOVIQ وشعار Code the Future أثناء الانترو */
 #ilogo {
   position: absolute;
-  left: 40%;
+  left: 50%;
   top: 40%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateX(-50%);
   opacity: 0;
   transition:
     opacity 1s,
@@ -725,4 +725,42 @@ footer {
   html {
     scroll-behavior: auto;
   }
+}
+/* توضيح لوجو NOVIQ فوق صورة رجل الفضاء (نسخة أقوى) */
+#ilogo::before {
+  content: "";
+  position: absolute;
+  inset: -3.5rem -4.5rem;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.7) 45%,
+    rgba(0, 0, 0, 0.3) 70%,
+    transparent 85%
+  );
+  filter: blur(10px);
+}
+#ilogo b {
+  font-weight: 800;
+  font-size: clamp(3rem, 8.5vw, 6.4rem);
+  color: #fff;
+  text-shadow:
+    0 3px 8px rgba(0, 0, 0, 1),
+    0 0 18px rgba(0, 0, 0, 0.95),
+    0 0 42px rgba(0, 0, 0, 0.9);
+}
+#ilogo b i {
+  color: #ffa033;
+  text-shadow:
+    0 3px 8px rgba(0, 0, 0, 1),
+    0 0 18px rgba(0, 0, 0, 0.95),
+    0 0 36px rgba(242, 139, 36, 0.5);
+}
+#ilogo span {
+  font-weight: 500;
+  color: #fff;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 1),
+    0 0 20px rgba(0, 0, 0, 0.95);
 }
