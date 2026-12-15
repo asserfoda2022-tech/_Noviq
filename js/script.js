@@ -66,7 +66,7 @@
       dw = w * s,
       dh = h * s,
       mob = innerWidth < 820,
-      px = mob ? 0.6 : 0,
+      px = mob ? 0.7 : 0,
       sx = mob ? 0.8 : 0.7;
     img.style.transformOrigin =
       (bw - dw) * px + sx * dw + "px " + ((bh - dh) / 2 + 0.48 * dh) + "px";
@@ -184,8 +184,8 @@
       l.style.transform = RM
         ? "none"
         : "translate3d(" + -t * 5 + "vw,0,0) scale(" + (1 + t * 0.3) + ")";
-      l.style.filter = RM ? "none" : "blur(" + a * 5 + "px)";
-    });
+      l.style.filter =
+        RM || innerWidth < 820 ? "none" : "blur(" + Math.min(a, 1) * 3 + "px)";    });
     var k = Math.round(p);
     if (k !== last) {
       last = k;
@@ -196,9 +196,16 @@
   }
   // تشغيل التحديث مع كل سكرول أو تغيير حجم الشاشة
   addEventListener(
+  var tick = false;
+  addEventListener(
     "scroll",
     function () {
-      requestAnimationFrame(upd);
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        upd();
+      });
     },
     { passive: true },
   );
